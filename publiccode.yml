@@ -16,21 +16,7 @@ organisation:
   name: Federal Office of Information Technology, Systems and Telecommunication
 description:
   en:
-    localisedName: jme-archr    @Test
-    void mcpServerAnswersAnAgentWithoutAToken() {
-        triggerModelUpdate();
-        awaitModelContains(TEST_SYSTEM_NAME);
-
-        List<String> tools = mcp("tools/list", "{}").getList("result.tools.name");
-        assertThat(tools).contains("find_systems", "get_system", "get_component",
-                "get_dependencies", "get_interfaces", "get_data_models");
-
-        JsonPath call = mcp("tools/call", """
-                {"name": "find_systems", "arguments": {"query": "%s"}}""".formatted(TEST_SYSTEM_NAME));
-        assertThat((Boolean) call.get("result.isError")).isNotEqualTo(Boolean.TRUE);
-        assertThat(call.getString("result.content[0].text")).contains(TEST_SYSTEM_NAME);
-    }
-epo-example
+    localisedName: jme-archrepo-example
     shortDescription: Example project demonstrating how to deploy the jEAP Architecture Repository.
     longDescription: >
       The jEAP Architecture Repository (archrepo) is a service for storing and displaying

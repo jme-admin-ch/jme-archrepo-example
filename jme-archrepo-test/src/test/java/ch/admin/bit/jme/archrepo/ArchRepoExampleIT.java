@@ -46,7 +46,20 @@ class ArchRepoExampleIT extends BootServiceSpringIntegrationTestBase {
      * The MCP server of jeap-archrepo-mcp, called the way an AI agent does: JSON-RPC over HTTP, without a token, since
      * its tools are open to every caller by default. The server is stateless, so a single request needs no session.
      */
+    @Test
+    void mcpServerAnswersAnAgentWithoutAToken() {
+        triggerModelUpdate();
+        awaitModelContains(TEST_SYSTEM_NAME);
 
+        List<String> tools = mcp("tools/list", "{}").getList("result.tools.name");
+        assertThat(tools).contains("find_systems", "get_system", "get_component",
+                "get_dependencies", "get_interfaces", "get_data_models");
+
+        JsonPath call = mcp("tools/call", """
+                {"name": "find_systems", "arguments": {"query": "%s"}}""".formatted(TEST_SYSTEM_NAME));
+        assertThat((Boolean) call.get("result.isError")).isNotEqualTo(Boolean.TRUE);
+        assertThat(call.getString("result.content[0].text")).contains(TEST_SYSTEM_NAME);
+    }
 
     private static JsonPath mcp(String method, String params) {
         return given()
