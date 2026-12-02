@@ -55,6 +55,27 @@ Once started, the Swagger UI is available at:
 
 [http://localhost:8080/jme-archrepo-service/swagger-ui/index.html](http://localhost:8080/jme-archrepo-service/swagger-ui/index.html)
 
+### MCP server for AI agents
+
+The service includes the MCP server of the Architecture Repository (`jeap-archrepo-mcp`). AI agents can search and
+read the systems and components of the architecture model, their dependencies, interfaces and data models through
+the tools `find_systems`, `get_system`, `get_component`, `get_dependencies`, `get_interfaces` and
+`get_data_models`. The endpoint is a Streamable HTTP MCP server at
+[http://localhost:8080/jme-archrepo-service/mcp](http://localhost:8080/jme-archrepo-service/mcp); its tools are open
+to every caller by default, so a client connects without signing in:
+
+```shell
+# Claude Code
+claude mcp add --transport http archrepo http://localhost:8080/jme-archrepo-service/mcp
+
+# GitHub Copilot CLI
+copilot mcp add --transport http archrepo http://localhost:8080/jme-archrepo-service/mcp
+```
+
+The server needs the external URL of its endpoint, `jeap.mcp.security.resource-uri` (see `application-local.yml`).
+See the [MCP server documentation](https://github.com/jeap-admin-ch/jeap-archrepo-service/blob/main/docs/mcp.md) of
+the Architecture Repository for the tools, their results and how to require authentication.
+
 ## Profiles
 
 * **application-local**: Contains all configurations for running the application locally (local PostgreSQL, mock OAuth server).
@@ -76,6 +97,7 @@ The tests themselves use REST-Assured to interact with the services:
 - **`registerSystemAndVerifyModel`** — Registers a system via the management API and verifies it appears in the model.
 - **`modelEndpointsShouldReturnSuccessfully`** — Verifies that the REST-API-relation and system-components endpoints respond correctly.
 - **`shouldObtainAccessTokenFromAuthScs`** — Verifies the OAuth flow works end-to-end with the mock server.
+- **`mcpServerAnswersAnAgentWithoutAToken`** — Calls the MCP server like an AI agent, without a token: lists its tools and finds the configured system with `find_systems`.
 
 ### Running locally
 

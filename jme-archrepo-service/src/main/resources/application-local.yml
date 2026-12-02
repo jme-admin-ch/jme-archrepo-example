@@ -56,6 +56,12 @@ jeap:
         authorization-server:
           issuer: "http://localhost:8081/default-oauth-mock-server"
           jwk-set-uri: "${jeap.security.oauth2.resourceserver.authorization-server.issuer}/.well-known/jwks.json"
+  # The MCP server (jeap-archrepo-mcp) requires the external URL of its endpoint, including the context path. Its
+  # tools are open to every caller by default (jeap.mcp.security.anonymous-access: true), so an MCP client connects
+  # without a token, e.g. claude mcp add --transport http archrepo http://localhost:8080/jme-archrepo-service/mcp
+  mcp:
+    security:
+      resource-uri: "http://localhost:8080/jme-archrepo-service/mcp"
 
 #Store the client secret plain text for dev like environments
 springdoc:

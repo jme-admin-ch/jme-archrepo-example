@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [18.23.0] - 2026-12-02
+
+### Added
+- The MCP server of the Architecture Repository (`jeap-archrepo-mcp`) at `/jme-archrepo-service/mcp`, open to every
+  caller, with an integration test calling it like an AI agent.
+
+### Dependencies
+- **ch.admin.bit.jeap:jeap-archrepo-web**: 18.8.0 → 18.9.0 (minor)
+
 ## [18.22.1] - 2026-12-02
 
 ### Dependencies

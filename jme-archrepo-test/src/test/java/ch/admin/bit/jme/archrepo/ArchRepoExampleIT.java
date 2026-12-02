@@ -2,6 +2,7 @@ package ch.admin.bit.jme.archrepo;
 
 import ch.admin.bit.jeap.jme.test.BootServiceSpringIntegrationTestBase;
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,6 +37,32 @@ class ArchRepoExampleIT extends BootServiceSpringIntegrationTestBase {
 
     @Test
     void triggerModelUpdateAndVerifyModel() {
+        triggerModelUpdate();
+
+        awaitModelContains(TEST_SYSTEM_NAME);
+    }
+
+    /**
+     * The MCP server of jeap-archrepo-mcp, called the way an AI agent does: JSON-RPC over HTTP, without a token, since
+     * its tools are open to every caller by default. The server is stateless, so a single request needs no session.
+     */
+
+
+    private static JsonPath mcp(String method, String params) {
+        return given()
+                .baseUri(SERVICE_BASE_URL)
+                .contentType(ContentType.JSON)
+                .accept("application/json, text/event-stream")
+                .body("""
+                        {"jsonrpc": "2.0", "id": 1, "method": "%s", "params": %s}""".formatted(method, params))
+                .when()
+                .post("/mcp")
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .extract().jsonPath();
+    }
+
+    private static void triggerModelUpdate() {
         given()
                 .baseUri(SERVICE_BASE_URL)
                 .auth().preemptive().basic(API_USER, API_SECRET)
@@ -48,8 +76,6 @@ class ArchRepoExampleIT extends BootServiceSpringIntegrationTestBase {
                 .post("/api/jobs")
                 .then()
                 .statusCode(HttpStatus.OK.value());
-
-        awaitModelContains(TEST_SYSTEM_NAME);
     }
 
     // The model update job runs asynchronously (@Async), so the configured system only shows up
