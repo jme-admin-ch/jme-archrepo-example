@@ -13,6 +13,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **ch.admin.bit.jeap:jeap-archrepo-web**: 18.11.0 → 19.0.0 (major)
 - **ch.admin.bit.jeap:jeap-archrepo-mcp**: 18.11.0 → 19.0.0 (major)
 - **ch.admin.bit.jeap:jeap-archrepo-test**: 18.11.0 → 19.0.0 (major)
+- **io.rest-assured:json-path-gpath**: added as test dependency, REST Assured 7 no longer brings a JSON path engine with `rest-assured`
 
 ## [18.24.0] - 2026-12-03
 
