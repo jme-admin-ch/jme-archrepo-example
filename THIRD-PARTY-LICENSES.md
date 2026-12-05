@@ -36,7 +36,7 @@ Apache License Version 2.0
  * ch.admin.bit.jeap:jeap-open-api-publisher-starter - [ch.admin.bit.jeap:jeap-open-api-publisher-starter](https://github.com/jeap-admin-ch/jeap-open-api-publisher/tree/main)
  * ch.admin.bit.jeap:jeap-reaction-observer-header-starter - [ch.admin.bit.jeap:jeap-reaction-observer-header-starter](https://github.com/jeap-admin-ch/jeap-reaction-observer/tree/main/jeap-reaction-observer-header-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-application-starter - [ch.admin.bit.jeap:jeap-spring-boot-application-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-application-starter)
- * ch.admin.bit.jeap:jeap-spring-boot-db-migration-starter - [ch.admin.bit.jeap:jeap-spring-boot-db-migration-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-db-migration-starter/tree/main/jeap-spring-boot-db-migration-starter)
+ * ch.admin.bit.jeap:jeap-spring-boot-db-migration-starter - [ch.admin.bit.jeap:jeap-spring-boot-db-migration-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-db-rhos-starter/tree/main/jeap-spring-boot-db-migration-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-logging-starter - [ch.admin.bit.jeap:jeap-spring-boot-logging-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-logging-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-mcp-starter - [ch.admin.bit.jeap:jeap-spring-boot-mcp-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-mcp-starter/tree/main/jeap-spring-boot-mcp-starter)
  * ch.admin.bit.jeap:jeap-spring-boot-monitoring-starter - [ch.admin.bit.jeap:jeap-spring-boot-monitoring-starter](https://github.com/jeap-admin-ch/jeap-spring-boot-starters/tree/main/jeap-spring-boot-monitoring-starter)
