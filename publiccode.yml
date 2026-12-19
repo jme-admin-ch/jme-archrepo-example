@@ -1,8 +1,8 @@
 publiccodeYmlVersion: 0.5.0
 name: jme-archrepo-example
 applicationSuite: JME
-softwareVersion: 23.1.0
-releaseDate: 2026-12-18
+softwareVersion: 23.2.0
+releaseDate: 2026-12-19
 url: "https://github.com/jme-admin-ch/jme-archrepo-example.git"
 landingURL: "https://github.com/jme-admin-ch/jme"
 platforms:
